@@ -27,7 +27,7 @@ boot-start-marker
 boot-end-marker
 !
 !
-enable secret 5 $1$XceR$3/cXAl6Om9BMRhFiDZXDz/
+enable secret <removed>
 !
 aaa new-model
 !
@@ -88,14 +88,14 @@ chat-script hspa-R7 "" "AT!SCACT=1,1" TIMEOUT 60 "OK"
 license udi pid C881G+7-A-K9 sn FTX183883XQ
 !
 !
-username eddy privilege 15 secret 5 $1$7spG$OKEFvQBkU9yTiWGGJJ5Yw0
+username eddy privilege 15 secret <removed>
 !
 !
 !
 crypto ikev2 keyring DMVPN-KEYS
  peer ANY
   address 0.0.0.0 0.0.0.0
-  pre-shared-key psk
+  pre-shared-key <removed>
  !
 !
 !
@@ -230,7 +230,7 @@ snmp-server enable traps hsrp
 snmp-server host 10.10.30.250 version 3 priv librenms 
 tacacs server TAC1
  address ipv4 10.10.30.244
- key 7 00101615105205015E731F
+ key <removed>
 !
 !
 !
