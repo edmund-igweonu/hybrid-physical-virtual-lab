@@ -30,7 +30,7 @@ The lab is now being rebuilt as [northline-network-build](https://github.com/edm
 | `04-netmiko-config-backup/` | A Python/Netmiko script that pulls and timestamps config backups from the FRR routers and the physical 2950. |
 | `05-l2-security-suite/` | Layer 2 security on the physical 2950: DHCP snooping with a legit vs. rogue DHCP server setup, plus port security. |
 | `06-hybrid-lab-rebuild/` | Rebuild of the original hybrid lab: two FRR routers running dual-VLAN OSPF, trunked through the physical 2950. |
-| `06-log-monitoring/` | Centralized logging: the 2950 forwards syslog to a self-hosted rsyslog collector, shipped into Loki and queried in Grafana. |
+| `06b-log-monitoring/` | Centralized logging: the 2950 forwards syslog to a self-hosted rsyslog collector, shipped into Loki and queried in Grafana. |
 | `07-tacacs-aaa/` | Centralized AAA on the 2950 against a self-hosted tac_plus server, with privilege levels, command accounting, and accounting records fed into Loki. |
 | `08-dot1x-nac/` | 802.1X port-based access control with FreeRADIUS, the 2950 as authenticator and a Linux supplicant, including what the 2950's image can't do. |
 | `09-ebgp-multias/` | A three-AS eBGP triangle on FRR, with a LOCAL_PREF policy that flips the best path, checked by traceroute and a BGP UPDATE capture. |

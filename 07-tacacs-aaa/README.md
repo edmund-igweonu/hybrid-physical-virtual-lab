@@ -9,7 +9,7 @@ Replace local-only login on the 2950 with centralized AAA. A single TACACS+ serv
 ## Topology
 
 - New GNS3 project, `tacacs-aaa-lab`
-- A Cloud node bound to the Acer's onboard NIC (`enp1s0`), the same bridge pattern used in `06-log-monitoring` to reach the 2950's management segment
+- A Cloud node bound to the Acer's onboard NIC (`enp1s0`), the same bridge pattern used in `06b-log-monitoring` to reach the 2950's management segment
 - `tacacs-node`, a custom Docker container running `tac_plus`, wired to the Cloud node and self-addressing to `10.10.30.244/24` on boot
 - Same subnet as the 2950's Vlan1 SVI (`10.10.30.10`) and the other management-segment nodes from the log-monitoring lab
 
@@ -119,11 +119,11 @@ Screenshots:
 
   ![paired start and stop exec accounting records with elapsed time](screenshot-accounting-exec.png)
 
-Haven't wired this into the Loki/Grafana pipeline from `06-log-monitoring` yet, right now it's just sitting in the flat file on `tacacs-node`. That's still on the list.
+Haven't wired this into the Loki/Grafana pipeline from `06b-log-monitoring` yet, right now it's just sitting in the flat file on `tacacs-node`. That's still on the list.
 
 ## Wiring accounting into Loki
 
-The flat accounting file works, but it's more useful sitting in the same centralized logging pipeline as the router and switch logs from `06-log-monitoring`, so the next step was piping it there.
+The flat accounting file works, but it's more useful sitting in the same centralized logging pipeline as the router and switch logs from `06b-log-monitoring`, so the next step was piping it there.
 
 **The infrastructure problem first.** `tacacs-node` lives in its own GNS3 project (`tacacs-aaa-lab`), separate from the project holding `rsyslog-node`, `loki-node`, and `grafana-node`. Both projects bridge into the physical 2950 through a Cloud node bound to the Acer's onboard NIC, and up to this point they'd only ever been run one at a time, closing one before opening the other. For `tacacs-node` to actually reach `rsyslog-node`, both projects needed to be live at once, so each needed its own physical path into the switch. Wired a second, spare USB-to-Ethernet adapter into a free 2950 port (Fa0/10) on the same VLAN 1 segment, bound the log-monitoring project's Cloud node to that adapter, and confirmed both projects could run side by side with full reachability between `tacacs-node` (10.10.30.244) and `rsyslog-node` (10.10.30.241).
 
@@ -154,7 +154,7 @@ Restarting Promtail turned out to need restarting the whole `rsyslog-node` conta
 
 Confirmed the new label was live by querying Loki's API directly for `{job="tacacs"}` after generating a fresh login, and got back a real log line, `connect from 10.10.30.10`, tagged and queryable exactly as expected.
 
-**Grafana's UI still doesn't show it.** The Loki data source is registered correctly in Grafana's backend (confirmed via `/api/datasources`, present, marked default, right URL), but it doesn't appear in the Explore page's data source picker, and querying through Grafana's own proxy endpoint returns `{"message":"Not found"}`. This is the same unresolved issue from the original `06-log-monitoring` build, not something new. The pipeline itself is proven working end to end via the Loki API directly; only the Grafana UI layer has this gap.
+**Grafana's UI still doesn't show it.** The Loki data source is registered correctly in Grafana's backend (confirmed via `/api/datasources`, present, marked default, right URL), but it doesn't appear in the Explore page's data source picker, and querying through Grafana's own proxy endpoint returns `{"message":"Not found"}`. This is the same unresolved issue from the original `06b-log-monitoring` build, not something new. The pipeline itself is proven working end to end via the Loki API directly; only the Grafana UI layer has this gap.
 
 Screenshots:
 
@@ -190,6 +190,6 @@ Screenshots:
 ## Next steps
 
 - `aaa authorization commands`, to restrict which specific commands each privilege level can run, not just the starting prompt
-- Track down why Grafana's Explore picker and proxy endpoint can't see the Loki data source despite it being correctly registered, a gap that predates this lab and also affected `06-log-monitoring`
+- Track down why Grafana's Explore picker and proxy endpoint can't see the Loki data source despite it being correctly registered, a gap that predates this lab and also affected `06b-log-monitoring`
 - Bake the Promtail config change and the second Cloud node's physical wiring into something that survives a container recreate, right now the `job: tacacs` match block only lives in the running container, not the image
 - Optionally, extend `tac_plus.conf` with a `$enab15$` user block so `enable` can be authorized through TACACS+ directly instead of relying only on the local secret
