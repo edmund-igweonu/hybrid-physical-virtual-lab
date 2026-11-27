@@ -2,6 +2,15 @@
 
 This is my main hands-on networking lab, where I mix real hardware (two Cisco 881 routers, a Cisco Catalyst 2950 and a TP-Link SG105E) with virtual gear in GNS3 and Packet Tracer. Each folder below is its own lab covering a different topic, usually with a topology diagram, configs, and a writeup of how the build went, including whatever broke along the way.
 
+The lab is now being rebuilt as [northline-network-build](https://github.com/edmund-igweonu/northline-network-build), a 30-day ticketed build of a two-site network on the same hardware.
+
+## Start here
+
+- [20-noc-in-a-box](20-noc-in-a-box/): two physical 881 sites over a GNS3 MPLS carrier, run like a small NOC with syslog, TACACS+, Grafana and eight worked incident tickets.
+- [16-hsrp-physical](16-hsrp-physical/) and [17-ip-sla-tracking](17-ip-sla-tracking/): gateway redundancy on the physical 881s, with a real cable-pull failover measured from a client.
+- [22-snmp-netflow-monitoring](22-snmp-netflow-monitoring/): SNMP polling, traps and NetFlow with LibreNMS and nfdump.
+- [14-mpls-l3vpn](14-mpls-l3vpn/): MPLS L3VPN with overlapping customer subnets in separate VRFs.
+
 ## Hardware
 
 - 2x Cisco 881G routers (physical, IOS 15.7(3)M9 with the advipservices license)
@@ -21,6 +30,7 @@ This is my main hands-on networking lab, where I mix real hardware (two Cisco 88
 | `04-netmiko-config-backup/` | A Python/Netmiko script that pulls and timestamps config backups from the FRR routers and the physical 2950. |
 | `05-l2-security-suite/` | Layer 2 security on the physical 2950: DHCP snooping with a legit vs. rogue DHCP server setup, plus port security. |
 | `06-hybrid-lab-rebuild/` | Rebuild of the original hybrid lab: two FRR routers running dual-VLAN OSPF, trunked through the physical 2950. |
+| `06-log-monitoring/` | Centralized logging: the 2950 forwards syslog to a self-hosted rsyslog collector, shipped into Loki and queried in Grafana. |
 | `07-tacacs-aaa/` | Centralized AAA on the 2950 against a self-hosted tac_plus server, with privilege levels, command accounting, and accounting records fed into Loki. |
 | `08-dot1x-nac/` | 802.1X port-based access control with FreeRADIUS, the 2950 as authenticator and a Linux supplicant, including what the 2950's image can't do. |
 | `09-ebgp-multias/` | A three-AS eBGP triangle on FRR, with a LOCAL_PREF policy that flips the best path, checked by traceroute and a BGP UPDATE capture. |
@@ -36,6 +46,8 @@ This is my main hands-on networking lab, where I mix real hardware (two Cisco 88
 | `19-zbf-881/` | Zone-based firewall on an 881 with INSIDE, DMZ and OUTSIDE zones, default-deny between zones and live session and counter checks. |
 | `20-noc-in-a-box/` | **Capstone.** Two physical 881 sites over a GNS3 MPLS L3VPN carrier with DMVPN on top, run like a small NOC: syslog, TACACS+, a Grafana/Loki dashboard, Netmiko backups and eight worked incident tickets. |
 | `21-pihole-dns/` | Pi-hole in Docker on the Acer as DNS for my Mac and iPhone over Tailscale, so ad and tracker blocking works away from home, with per-device query logs in Loki and Grafana. |
+| `22-snmp-netflow-monitoring/` | SNMP polling and traps in LibreNMS plus NetFlow collection with nfdump, added on top of the lab 20 network. |
+| `archive/` | Final running configs from the 881s and 2950 before the Northline rebuild, with credentials removed. |
 
 ## Why hybrid
 

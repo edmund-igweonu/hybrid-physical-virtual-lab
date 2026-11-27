@@ -42,7 +42,7 @@ frr1 = {
     'device_type': 'linux',
     'host': '192.168.122.165',
     'username': 'root',
-    'password': 'Pass4ubuntu!',
+    'password': '<removed>',
     'use_keys': False,
     'allow_agent': False,
 }
@@ -108,8 +108,8 @@ This is a real hardware constraint, not a config mistake, so the fix was switchi
     'name': '2950',
     'device_type': 'cisco_ios_telnet',
     'host': '10.10.30.10',
-    'password': 'Pass4ubuntu!',
-    'secret': 'Pass4ubuntu!',
+    'password': '<removed>',
+    'secret': '<removed>',
 },
 ```
 
@@ -133,13 +133,13 @@ This check is also why FRR devices weren't affected: `check_enable_mode()` only 
 
 ## Credential handling
 
-The working script initially had all device passwords hardcoded as plain strings, which is fine for interactive testing but not something to commit to a public GitHub repo. The fix was moving every credential into a `.env` file and loading it at runtime with python-dotenv:
+The working script initially had all device passwords hardcoded (shown as `<removed>` above) as plain strings, which is fine for interactive testing but not something to commit to a public GitHub repo. The fix was moving every credential into a `.env` file and loading it at runtime with python-dotenv:
 
 ```
-FRR1_PASSWORD=Pass4ubuntu!
-FRR2_PASSWORD=test1234
-SW2950_PASSWORD=Pass4ubuntu!
-SW2950_SECRET=Pass4ubuntu!
+FRR1_PASSWORD=<your-password>
+FRR2_PASSWORD=<your-password>
+SW2950_PASSWORD=<your-password>
+SW2950_SECRET=<your-password>
 ```
 
 ```python
