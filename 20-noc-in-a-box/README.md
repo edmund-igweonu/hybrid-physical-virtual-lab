@@ -6,6 +6,11 @@ The company has two sites. HQ and the branch are both physical Cisco 881 routers
 
 ## Topology
 
+![NOC in a Box topology](diagrams/noc-in-a-box-topology.png)
+
+Source files: [draw.io](diagrams/noc-in-a-box-topology.drawio)
+
+
 ```mermaid
 flowchart LR
   subgraph HQ["HQ site (physical)"]
