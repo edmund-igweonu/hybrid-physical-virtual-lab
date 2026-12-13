@@ -6,7 +6,7 @@ The lab is now being rebuilt as [northline-network-build](https://github.com/edm
 
 ## Start here
 
-- [20-noc-in-a-box](20-noc-in-a-box/): two physical 881 sites over a GNS3 MPLS carrier, run like a small NOC with syslog, TACACS+, Grafana and eight worked incident tickets.
+- [NOC in a Box](https://github.com/edmund-igweonu/noc-in-a-box) (now its own repo): two physical 881 sites over a GNS3 MPLS carrier, run like a small NOC with syslog, TACACS+, Grafana and ten worked incident tickets.
 - [16-hsrp-physical](16-hsrp-physical/) and [17-ip-sla-tracking](17-ip-sla-tracking/): gateway redundancy on the physical 881s, with a real cable-pull failover measured from a client.
 - [22-snmp-netflow-monitoring](22-snmp-netflow-monitoring/): SNMP polling, traps and NetFlow with LibreNMS and nfdump.
 - [14-mpls-l3vpn](14-mpls-l3vpn/): MPLS L3VPN with overlapping customer subnets in separate VRFs.
@@ -44,7 +44,7 @@ The lab is now being rebuilt as [northline-network-build](https://github.com/edm
 | `17-ip-sla-tracking/` | Extends lab 16 with IP SLA, so the Active router steps down when its upstream stops answering even though its link stays up. |
 | `18-dmvpn-hub-spoke/` | DMVPN hub and spoke on the physical 881s: mGRE, NHRP, EIGRP over the tunnel and IKEv2/IPsec, with before and after packet captures. |
 | `19-zbf-881/` | Zone-based firewall on an 881 with INSIDE, DMZ and OUTSIDE zones, default-deny between zones and live session and counter checks. |
-| `20-noc-in-a-box/` | **Capstone.** Two physical 881 sites over a GNS3 MPLS L3VPN carrier with DMVPN on top, run like a small NOC: syslog, TACACS+, a Grafana/Loki dashboard, Netmiko backups and eight worked incident tickets. |
+| [`20-noc-in-a-box/`](https://github.com/edmund-igweonu/noc-in-a-box) | **Capstone, now [its own repo](https://github.com/edmund-igweonu/noc-in-a-box).** Two physical 881 sites over a GNS3 MPLS L3VPN carrier with DMVPN on top, run like a small NOC: syslog, TACACS+, a Grafana/Loki dashboard, Netmiko backups and ten worked incident tickets. |
 | `21-pihole-dns/` | Pi-hole in Docker on the Acer as DNS for my Mac and iPhone over Tailscale, so ad and tracker blocking works away from home, with per-device query logs in Loki and Grafana. |
 | `22-snmp-netflow-monitoring/` | SNMP polling and traps in LibreNMS plus NetFlow collection with nfdump, added on top of the lab 20 network. |
 | `archive/` | Final running configs from the 881s and 2950 before the Northline rebuild, with credentials removed. |

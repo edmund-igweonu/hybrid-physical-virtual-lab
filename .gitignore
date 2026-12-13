@@ -4,3 +4,4 @@ netauto-env/
 .env
 backups/
 netauto-env/
+venv/
